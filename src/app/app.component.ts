@@ -1,5 +1,5 @@
 import { MediaMatcher } from '@angular/cdk/layout';
-import { ChangeDetectorRef, Component, ViewEncapsulation, OnDestroy, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewEncapsulation, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UpdateService } from './update-service';
 import { MatToolbar } from '@angular/material/toolbar';
 import { MatIconButton } from '@angular/material/button';
@@ -13,6 +13,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatToolbar, MatIconButton, MatIcon, MatSidenavContainer, MatSidenav, MatNavList, MatListItem, RouterLink, MatSidenavContent, RouterOutlet]
 })
 export class AppComponent implements OnDestroy {

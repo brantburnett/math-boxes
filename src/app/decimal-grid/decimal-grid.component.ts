@@ -1,8 +1,9 @@
-import { Component, EventEmitter, OnInit, Input, Output, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, OnInit, Input, Output, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
     selector: 'app-decimal-grid',
     templateUrl: './decimal-grid.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./decimal-grid.component.scss']
 })
 export class DecimalGridComponent implements OnChanges {
