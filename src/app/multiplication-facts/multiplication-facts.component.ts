@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, mapTo, of, Subject, Subscription, switchMap, takeUntil, timer } from 'rxjs';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,7 @@ import { AsyncPipe } from '@angular/common';
     selector: 'app-multiplication-facts',
     templateUrl: './multiplication-facts.component.html',
     styleUrls: ['./multiplication-facts.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatSlideToggle, FormsModule, DecimalGridComponent, MatFormField, MatLabel, MatInput, MatButton, MatSuffix, AsyncPipe]
 })
 export class MultiplicationFactsComponent implements OnInit, OnDestroy {

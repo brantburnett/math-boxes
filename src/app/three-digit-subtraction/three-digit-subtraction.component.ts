@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { ProblemTypeComponent } from '../problem-type.component';
 import { randomInteger } from '../helpers/random';
 import { BehaviorSubject, delay, delayWhen, interval, map, Observable, of, startWith, switchMap } from 'rxjs';
@@ -11,6 +11,7 @@ import { AsyncPipe } from '@angular/common';
     selector: 'app-three-digit-subtraction',
     templateUrl: './three-digit-subtraction.component.html',
     styleUrls: ['./three-digit-subtraction.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MatFormField, MatInput, MatButton, PyroComponent, AsyncPipe]
 })
 export class ThreeDigitSubtractionComponent extends ProblemTypeComponent implements OnInit {
