@@ -10,7 +10,7 @@ import { EmojiSelectorComponent } from '../emoji-selector/emoji-selector.compone
 
 import { ThreeDigitSubtractionComponent } from './three-digit-subtraction.component';
 
-describe('MultiplicationComponent', () => {
+describe('ThreeDigitSubtractionComponent', () => {
   let component: ThreeDigitSubtractionComponent;
   let fixture: ComponentFixture<ThreeDigitSubtractionComponent>;
 

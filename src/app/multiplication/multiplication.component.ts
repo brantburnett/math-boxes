@@ -37,7 +37,6 @@ export class MultiplicationComponent extends ProblemTypeComponent implements OnI
     try {
       const answer = parseInt(this.answer.nativeElement.value, 10);
       const expected = this.operand1 * this.operand2;
-      console.log({answer, operand1: this.operand1, operand2: this.operand2, expected, compare: answer === expected});
 
       if (answer === expected) {
         this.right();
@@ -56,6 +55,6 @@ export class MultiplicationComponent extends ProblemTypeComponent implements OnI
   }
 
   wrong() {
-    console.log('wrong');
+    // No feedback for a wrong answer yet.
   }
 }

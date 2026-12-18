@@ -1,12 +1,17 @@
-import { ViewChild, Directive } from '@angular/core';
-import { DecimalGridSetComponent } from './decimal-grid-set/decimal-grid-set.component';
+import { DestroyRef, Directive, inject } from '@angular/core';
+
+const PYRO_DURATION_MS = 3000;
 
 @Directive()
 export class ProblemTypeComponent {
   currentEmoji = '😁';
   pyroVisible = false;
 
-  @ViewChild('decimalGridSet') decimalGridSet: DecimalGridSetComponent;
+  private pyroTimeout?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.pyroTimeout));
+  }
 
   onEmojiChange(value: string) {
     this.currentEmoji = value;
@@ -15,6 +20,8 @@ export class ProblemTypeComponent {
   showPyro() {
     this.pyroVisible = true;
 
-    setTimeout(() => this.pyroVisible = false, 3000);
+    // Restart the timer so back-to-back correct answers each get the full animation.
+    clearTimeout(this.pyroTimeout);
+    this.pyroTimeout = setTimeout(() => this.pyroVisible = false, PYRO_DURATION_MS);
   }
 }
