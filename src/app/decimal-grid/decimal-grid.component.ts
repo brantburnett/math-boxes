@@ -12,7 +12,7 @@ export class DecimalGridComponent implements OnChanges {
   @Input() highlightIndices: number[] = [];
 
   get highlightIndex(): number | null {
-    return this.highlightIndices.length > 0 ? this.highlightIndex[0] : null;
+    return this.highlightIndices.length > 0 ? this.highlightIndices[0] : null;
   }
   @Input() set highlightIndex(value: number | null) {
     this.highlightIndices = value !== null && value !== undefined ? [value] : [];

@@ -1,6 +1,8 @@
 import { Injectable, OnDestroy, inject } from "@angular/core";
-import { SwUpdate } from "@angular/service-worker";
-import { interval, Subscription } from "rxjs";
+import { SwUpdate, VersionReadyEvent } from "@angular/service-worker";
+import { filter, interval, Subscription } from "rxjs";
+
+const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 @Injectable({
   providedIn: 'root'
@@ -13,9 +15,13 @@ export class UpdateService implements OnDestroy {
 
   public checkForUpdates(): void {
     if (this.updates.isEnabled) {
-      this.updateSubscription = interval(6 * 60 * 60).subscribe(() => this.updates.checkForUpdate());
+      this.updateSubscription = interval(UPDATE_CHECK_INTERVAL_MS).subscribe(() => this.updates.checkForUpdate());
 
-      this.availableSubscription = this.updates.versionUpdates.subscribe(() => {
+      // versionUpdates also emits VERSION_DETECTED, NO_NEW_VERSION_DETECTED and VERSION_INSTALLATION_FAILED.
+      // Only reload once a new version is downloaded and ready to activate.
+      this.availableSubscription = this.updates.versionUpdates.pipe(
+        filter((evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY')
+      ).subscribe(() => {
         this.updates.activateUpdate().then(() => document.location.reload());
       });
     }
@@ -23,9 +29,9 @@ export class UpdateService implements OnDestroy {
 
   ngOnDestroy() {
     this.updateSubscription?.unsubscribe();
-    this.updateSubscription = null;
+    this.updateSubscription = undefined;
 
     this.availableSubscription?.unsubscribe();
-    this.availableSubscription = null;
+    this.availableSubscription = undefined;
   }
 }

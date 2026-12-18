@@ -22,4 +22,18 @@ describe('DecimalGridComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('highlightIndex_Set_ReturnsFirstHighlightedIndex', () => {
+    component.highlightIndex = 3;
+
+    expect(component.highlightIndex).toBe(3);
+    expect(component.highlightIndices).toEqual([3]);
+  });
+
+  it('highlightIndex_SetNull_ReturnsNull', () => {
+    component.highlightIndex = null;
+
+    expect(component.highlightIndex).toBeNull();
+    expect(component.highlightIndices).toEqual([]);
+  });
 });

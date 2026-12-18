@@ -22,9 +22,9 @@ export class DecimalGridSetComponent implements OnChanges {
     const length = this.count * 10;
 
     if (this.values.length < length) {
-      this.values.fill(null, this.values.length, length - 1);
+      this.values = [...this.values, ...new Array<string | null>(length - this.values.length).fill(null)];
     } else if (this.values.length > length) {
-      this.values = this.values.slice(0, length - 1);
+      this.values = this.values.slice(0, length);
     }
 
     if (changes.count) {

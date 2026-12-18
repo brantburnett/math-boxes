@@ -12,7 +12,7 @@
 
   <p class="buttons">
     <button (click)="check()" mat-raised-button color="primary">Check My Answer!</button>
-    <button (click)="randomProblem()" mat-raised-button color="secondary">Too hard, new problem</button>
+    <button (click)="randomProblem()" mat-raised-button color="accent">Too hard, new problem</button>
     @if (isWrong | async) {
       <span>{{ wrongMessage | async }}</span>
     }
