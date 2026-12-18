@@ -16,7 +16,7 @@
 	// "forwardPorts": [],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "npm install && ./node_modules/cypress/bin/cypress install"
+	"postCreateCommand": "npm ci && npx cypress install"
 
 	// Configure tool-specific properties.
 	// "customizations": {},

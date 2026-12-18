@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Use Node.js from .nvmrc
+      uses: actions/setup-node@v7
+      with:
+        node-version-file: '.nvmrc'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+      env:
+        CYPRESS_INSTALL_BINARY: 0 # No e2e tests in CI yet
+
+    - name: Lint
+      run: npm run lint
+
+    - name: Unit tests
+      run: npm test -- --ci
+
+    - name: Production build
+      run: npm run build -- --configuration production
