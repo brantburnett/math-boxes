@@ -10,9 +10,20 @@ export default defineConfig([globalIgnores(["projects/**/*"]), {
 
     languageOptions: {
         parser: tseslint.parser,
+        parserOptions: {
+            // Type information is required for @typescript-eslint/no-deprecated.
+            projectService: true,
+            tsconfigRootDir: import.meta.dirname,
+        },
+    },
+
+    plugins: {
+        "@typescript-eslint": tseslint.plugin,
     },
 
     rules: {
+        "@typescript-eslint/no-deprecated": "error",
+
         // The v22 migration pinned existing components to ChangeDetectionStrategy.Eager
         // to keep pre-v22 behavior. Remove this once they move to OnPush.
         "@angular-eslint/prefer-on-push-component-change-detection": "off",
