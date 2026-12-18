@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, mapTo, of, Subject, Subscription, switchMap, takeUntil, timer } from 'rxjs';
+import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, map, of, Subject, Subscription, switchMap, takeUntil, timer } from 'rxjs';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
 import { DecimalGridComponent } from '../decimal-grid/decimal-grid.component';
@@ -44,7 +44,7 @@ export class MultiplicationFactsComponent implements OnInit, OnDestroy {
 
         return running
           ? timer(delay, delay).pipe(
-            mapTo(running)
+            map(() => running)
           )
           : of(false);
       }),

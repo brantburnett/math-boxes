@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { DecimalGridComponent } from '../decimal-grid/decimal-grid.component';
 
 import { MultiplicationFactsComponent } from './multiplication-facts.component';
@@ -18,7 +17,6 @@ describe('MultiplicationFactsComponent', () => {
       imports: [
         MultiplicationFactsComponent,
         DecimalGridComponent,
-        NoopAnimationsModule,
         FormsModule,
         MatButtonModule,
         MatFormFieldModule,
