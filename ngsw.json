@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1797624554526,
+  "timestamp": 1797696041025,
   "index": "/math-boxes/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/math-boxes/favicon.ico",
         "/math-boxes/index.html",
-        "/math-boxes/main-DRI4ILAK.js",
+        "/math-boxes/main-TLNVJWXI.js",
         "/math-boxes/manifest.webmanifest",
         "/math-boxes/polyfills-EZ4WMEN6.js",
         "/math-boxes/styles-NRHXRCPN.css"
@@ -51,8 +51,8 @@
     "/math-boxes/assets/icons/icon-72x72.png": "c457e56089a36952cd67156f9996bc4ce54a5ed9",
     "/math-boxes/assets/icons/icon-96x96.png": "3914125a4b445bf111c5627875fc190f560daa41",
     "/math-boxes/favicon.ico": "84161b857f5c547e3699ddfbffc6d8d737542e01",
-    "/math-boxes/index.html": "ae4454449b3db7feb0ed2368a588bc9d5cdebbab",
-    "/math-boxes/main-DRI4ILAK.js": "b94cee103afa6faeb9aba21cfc1a61edf23d8362",
+    "/math-boxes/index.html": "6c5de0d0f7f92791245c34dbb3f3f59e18b16f3e",
+    "/math-boxes/main-TLNVJWXI.js": "412dde641695ac304d02f5b748e93d54707cb298",
     "/math-boxes/manifest.webmanifest": "c77643e3ce01d3cfd82a7cbef9d3cafc0c30d10f",
     "/math-boxes/polyfills-EZ4WMEN6.js": "ddca94cae19b7df020740291def0a9d26641ffaf",
     "/math-boxes/styles-NRHXRCPN.css": "12a0987751add31869723e580f1f798a5635dad4"
