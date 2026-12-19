@@ -3,8 +3,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 import { UpdateService } from './update-service';
 
@@ -18,14 +17,13 @@ describe('AppComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         AppComponent,
-        NoopAnimationsModule,
-        RouterTestingModule,
         MatIconModule,
         MatListModule,
         MatSidenavModule,
         MatToolbarModule        
       ],
       providers: [
+        provideRouter([]),
         {
           provide: UpdateService,
           useValue: mockUpdateService

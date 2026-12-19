@@ -45,12 +45,6 @@
           },
           "configurations": {
             "production": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.ts"
-                }
-              ],
               "baseHref": "/math-boxes/",
               "optimization": true,
               "outputHashing": "all",
@@ -67,8 +61,7 @@
                   "type": "anyComponentStyle",
                   "maximumWarning": "6kb"
                 }
-              ],
-              "serviceWorker": "src/ngsw-config.json"
+              ]
             }
           },
           "defaultConfiguration": ""
