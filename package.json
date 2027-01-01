@@ -61,7 +61,7 @@
     "jsdom": "^26.1.0",
     "ts-node": "~10.9.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.78.0"
   },
   "overrides": {
     "beasties": "^0.5.7",
