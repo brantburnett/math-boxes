@@ -51,7 +51,7 @@
     "@types/node": "^26.6.12",
     "angular-cli-ghpages": "^3.1.2",
     "angular-eslint": "^22.8.0",
-    "concurrently": "^8.2.2",
+    "concurrently": "^10.1.0",
     "cypress": "15.21.2",
     "eslint": "^10.9.1",
     "http-server": "^14.1.1",
